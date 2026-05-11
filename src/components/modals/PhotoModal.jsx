@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react'
 import { X, Camera, Sparkles, Loader2, RotateCcw, AlertTriangle } from 'lucide-react'
-import { analyzeFood } from '../../services/claudeAPI'
+import { analyzeFood } from '../../services/geminiAPI'
 import { canCallAI, recordAICall, getRemainingCalls } from '../../utils/rateLimit'
 
 async function compressImage(file, maxWidth = 1024) {
