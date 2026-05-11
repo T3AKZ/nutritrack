@@ -22,3 +22,53 @@ body {
 .modal-slide {
   animation: modalSlide 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.toast-slide {
+  animation: toastSlide 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes scanLine {
+  0%   { top: 8px;  opacity: 1; }
+  50%  { top: calc(100% - 8px); opacity: 1; }
+  100% { top: 8px;  opacity: 1; }
+}
+
+.scan-line {
+  animation: scanLine 2s ease-in-out infinite;
+}
+
+/* Masquer les éléments UI par défaut de html5-qrcode */
+#scanner-region > div > img,
+#scanner-region > div > div:last-child {
+  display: none !important;
+}
+
+/* Stagger animation for stat cards */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stat-card {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0ms; }
+.stat-card:nth-child(2) { animation-delay: 60ms; }
+.stat-card:nth-child(3) { animation-delay: 120ms; }
+.stat-card:nth-child(4) { animation-delay: 180ms; }
+
+/* iOS input zoom fix — prevent auto-zoom on focus */
+input[type="text"],
+input[type="number"],
+input[type="search"],
+input[type="email"],
+select,
+textarea {
+  font-size: 16px;
+}

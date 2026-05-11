@@ -23,9 +23,12 @@ const buttons = [
   },
 ]
 
-export default function ActionButtons({ onSearchOpen }) {
+export default function ActionButtons({ onSearchOpen, onScanOpen, onPhotoOpen, onGoalsOpen }) {
   const handlers = {
     'Rechercher': onSearchOpen,
+    'Scanner':    onScanOpen,
+    'Photo IA':   onPhotoOpen,
+    'Objectifs':  onGoalsOpen,
   }
 
   return (
@@ -35,6 +38,7 @@ export default function ActionButtons({ onSearchOpen }) {
           key={label}
           type="button"
           onClick={handlers[label]}
+          aria-label={label}
           className={`${className} rounded-2xl py-3.5 px-2 flex flex-col items-center gap-2 transition-all duration-150 active:scale-95 hover:brightness-95`}
         >
           <Icon size={20} strokeWidth={2} />
