@@ -9,17 +9,17 @@ const buttons = [
   {
     icon: ScanBarcode,
     label: 'Scanner',
-    className: 'bg-white text-gray-700 border border-border shadow-card',
+    className: 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-border dark:border-gray-700 shadow-card',
   },
   {
     icon: Sparkles,
     label: 'Photo IA',
-    className: 'bg-white text-gray-700 border border-border shadow-card',
+    className: 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-border dark:border-gray-700 shadow-card',
   },
   {
     icon: Target,
     label: 'Objectifs',
-    className: 'bg-white text-gray-700 border border-border shadow-card',
+    className: 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border border-border dark:border-gray-700 shadow-card',
   },
 ]
 

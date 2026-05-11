@@ -45,18 +45,18 @@ export default function StatsHero({ totals = {}, goals = {} }) {
       {macros.map(({ label, value, goal, color, bar }) => (
         <div
           key={label}
-          className="stat-card bg-white rounded-3xl p-4 lg:p-5 border border-border shadow-card"
+          className="stat-card bg-white dark:bg-gray-900 rounded-3xl p-4 lg:p-5 border border-border dark:border-gray-700 shadow-card"
         >
           <div className="flex items-center gap-1.5 mb-3">
             <span className={`w-2 h-2 rounded-full ${color}`} />
-            <span className="text-xs text-gray-400 font-medium">{label}</span>
+            <span className="text-xs text-gray-400 dark:text-gray-500 font-medium">{label}</span>
           </div>
-          <p className="font-serif text-3xl font-bold text-gray-900 leading-none">
+          <p className="font-serif text-3xl font-bold text-gray-900 dark:text-gray-100 leading-none">
             {value}
-            <span className="text-sm font-sans font-normal text-gray-300">g</span>
+            <span className="text-sm font-sans font-normal text-gray-300 dark:text-gray-600">g</span>
           </p>
-          <p className="text-xs text-gray-300 mt-1">/ {goal}g</p>
-          <div className="w-full bg-gray-100 rounded-full h-1 mt-3">
+          <p className="text-xs text-gray-300 dark:text-gray-600 mt-1">/ {goal}g</p>
+          <div className="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-1 mt-3">
             <div
               className={`${bar} h-1 rounded-full transition-all duration-500`}
               style={{ width: `${Math.min((value / goal) * 100, 100)}%` }}

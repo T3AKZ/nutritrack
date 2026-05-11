@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react'
+import { useTheme } from './hooks/useTheme'
 import Header from './components/Header'
 import StatsHero from './components/StatsHero'
 import ActionButtons from './components/ActionButtons'
@@ -15,6 +16,7 @@ import { useFoodLog } from './hooks/useFoodLog'
 import { useGoals } from './hooks/useGoals'
 
 export default function App() {
+  const { isDark } = useTheme()
   const [searchOpen, setSearchOpen]       = useState(false)
   const [addFoodOpen, setAddFoodOpen]     = useState(false)
   const [scanOpen, setScanOpen]           = useState(false)
@@ -81,7 +83,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-cream font-sans">
+    <div className={`min-h-screen font-sans transition-colors duration-200 ${isDark ? 'dark bg-gray-950 text-gray-100' : 'bg-cream text-gray-900'}`}>
       <OfflineBanner />
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 lg:px-8 py-6 lg:py-8">
         <div className="space-y-5 lg:space-y-6">

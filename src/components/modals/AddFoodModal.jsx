@@ -41,25 +41,24 @@ export default function AddFoodModal({ isOpen, onClose, food, onAdd, defaultQuan
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="modal-slide relative z-10 bg-white rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md shadow-2xl overflow-hidden">
+      <div className="modal-slide relative z-10 bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-3xl w-full sm:max-w-md shadow-2xl overflow-hidden">
 
-        {/* Header */}
-        <div className="flex items-start justify-between p-5 pb-4 border-b border-border">
+        <div className="flex items-start justify-between p-5 pb-4 border-b border-border dark:border-gray-700">
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-1">
+            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-1">
               Ajouter au journal
             </p>
-            <h2 className="font-serif text-xl font-bold text-gray-900 leading-tight">
+            <h2 className="font-serif text-xl font-bold text-gray-900 dark:text-gray-100 leading-tight">
               {food.name}
             </h2>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
               {food.calories_per_100g} kcal · {food.protein_per_100g}g prot · {food.carbs_per_100g}g gluc · {food.fat_per_100g}g lip — pour 100g
             </p>
           </div>
           <button
             onClick={onClose}
             aria-label="Fermer"
-            className="w-9 h-9 rounded-xl bg-cream flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors shrink-0"
+            className="w-9 h-9 rounded-xl bg-cream dark:bg-gray-800 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors shrink-0"
           >
             <X size={17} />
           </button>
@@ -67,42 +66,40 @@ export default function AddFoodModal({ isOpen, onClose, food, onAdd, defaultQuan
 
         <div className="p-5 space-y-5">
 
-          {/* Quantité */}
           <div>
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-widest block mb-3">
+            <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest block mb-3">
               Quantité
             </label>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setQuantity(q => Math.max(5, (Number(q) || 0) - 10))}
-                className="w-10 h-10 rounded-2xl bg-cream border border-border flex items-center justify-center text-gray-600 hover:bg-border transition-colors shrink-0"
+                className="w-10 h-10 rounded-2xl bg-cream dark:bg-gray-800 border border-border dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-border dark:hover:bg-gray-700 transition-colors shrink-0"
               >
                 <Minus size={16} />
               </button>
-              <div className="flex-1 flex items-center gap-2 bg-cream rounded-2xl border border-border px-4 py-2.5">
+              <div className="flex-1 flex items-center gap-2 bg-cream dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 px-4 py-2.5">
                 <input
                   type="number"
                   value={quantity}
                   onChange={e => setQuantity(e.target.value === '' ? '' : Math.max(0, Number(e.target.value)))}
-                  className="flex-1 bg-transparent text-center text-lg font-bold text-gray-900 outline-none"
+                  className="flex-1 bg-transparent text-center text-lg font-bold text-gray-900 dark:text-gray-100 outline-none"
                   min="1"
                 />
-                <span className="text-sm text-gray-400 font-medium shrink-0">g</span>
+                <span className="text-sm text-gray-400 dark:text-gray-500 font-medium shrink-0">g</span>
               </div>
               <button
                 type="button"
                 onClick={() => setQuantity(q => (Number(q) || 0) + 10)}
-                className="w-10 h-10 rounded-2xl bg-cream border border-border flex items-center justify-center text-gray-600 hover:bg-border transition-colors shrink-0"
+                className="w-10 h-10 rounded-2xl bg-cream dark:bg-gray-800 border border-border dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-border dark:hover:bg-gray-700 transition-colors shrink-0"
               >
                 <Plus size={16} />
               </button>
             </div>
           </div>
 
-          {/* Sélecteur repas */}
           <div>
-            <label className="text-xs font-semibold text-gray-400 uppercase tracking-widest block mb-3">
+            <label className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest block mb-3">
               Repas
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -114,7 +111,7 @@ export default function AddFoodModal({ isOpen, onClose, food, onAdd, defaultQuan
                   className={`py-2.5 px-3 rounded-2xl text-sm font-semibold transition-all ${
                     meal === m
                       ? 'bg-green-dark text-white'
-                      : 'bg-cream border border-border text-gray-600 hover:border-gray-300'
+                      : 'bg-cream dark:bg-gray-800 border border-border dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:hover:border-gray-600'
                   }`}
                 >
                   {m}
@@ -123,9 +120,8 @@ export default function AddFoodModal({ isOpen, onClose, food, onAdd, defaultQuan
             </div>
           </div>
 
-          {/* Aperçu nutritionnel */}
-          <div className="bg-cream rounded-2xl border border-border p-4">
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">
+          <div className="bg-cream dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 p-4">
+            <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-3">
               Aperçu pour {Number(quantity) || 0}g
             </p>
             <div className="grid grid-cols-4 gap-2 text-center">
@@ -137,14 +133,13 @@ export default function AddFoodModal({ isOpen, onClose, food, onAdd, defaultQuan
               ].map(({ label, value, unit, color }) => (
                 <div key={label}>
                   <p className={`font-serif text-xl font-bold ${color}`}>{value}</p>
-                  <p className="text-[10px] text-gray-400 font-medium">{unit}</p>
-                  <p className="text-[10px] text-gray-300 leading-tight mt-0.5">{label}</p>
+                  <p className="text-[10px] text-gray-400 dark:text-gray-500">{unit}</p>
+                  <p className="text-[10px] text-gray-300 dark:text-gray-600 leading-tight mt-0.5">{label}</p>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Bouton ajouter */}
           <button
             type="button"
             onClick={handleAdd}
